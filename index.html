@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Resistors - Precision Engineered</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #fdfbf7;
+        }
+        .grid-bg {
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(99, 102, 241, 0.08) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .gradient-btn { 
+            background: linear-gradient(135deg, #6366f1 0%, #818cf8 100%); 
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+        }
+        .gradient-btn:hover {
+            box-shadow: 0 25px 60px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+        .shadow-glow { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1); }
+        .glass { 
+            backdrop-filter: blur(20px); 
+            background: rgba(255,255,255,0.9); 
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .text-primary { color: #1e293b; }
+        .text-secondary { color: #64748b; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        .float { animation: float 6s ease-in-out infinite; }
+        .gradient-text-primary {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Improved Gallery - Clean & Convenient */
+        .gallery-container {
+            overflow: hidden;
+            border-radius: 2rem;
+            position: relative;
+            cursor: grab;
+        }
+        .gallery-container:active {
+            cursor: grabbing;
+        }
+        .gallery-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            gap: 1.5rem;
+            user-select: none;
+        }
+        .gallery-slide {
+            min-width: 100%;
+            height: 420px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+            transition: all 0.4s ease;
+        }
+        .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-slide:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-dots {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        .gallery-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .gallery-dot.active {
+            background: #6366f1;
+            transform: scale(1.3);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.8);
+            color: #1e293b;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            font-size: 1.3rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .gallery-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+        .gallery-nav.prev { left: 1.5rem; }
+        .gallery-nav.next { right: 1.5rem; }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 3.5rem !important; }
+            .text-7xl { font-size: 3rem !important; }
+            .glass { padding: 2rem !important; }
+            .gallery-slide { height: 320px !important; }
+            .gallery-nav { width: 48px; height: 48px; font-size: 1.1rem; }
+            .gallery-nav.prev { left: 1rem; }
+            .gallery-nav.next { right: 1rem; }
+        }
+    </style>
+</head>
+<body class="grid-bg min-h-screen overflow-x-hidden text-primary">
+    
+    <!-- Floating Particles (Creamy Colors) -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-20 left-10 w-2 h-2 bg-blue-400/50 rounded-full float" style="animation-delay: 0s;"></div>
+        <div class="absolute top-40 right-20 w-1 h-1 bg-indigo-400/50 rounded-full float" style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-32 left-1/4 w-3 h-3 bg-purple-400/50 rounded-full float" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-20 right-1/3 w-2 h-2 bg-violet-400/50 rounded-full float" style="animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-20 pb-24 sm:pb-32">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-12 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center px-6 py-3 glass-card rounded-full text-sm font-semibold mb-8 shadow-glow max-w-max mx-auto">
+                <i class="fas fa-bolt mr-2" style="color: #6366f1;"></i>
+                Precision Engineered for Electronics Engineers
+            </div>
+            
+            <!-- Main Heading -->
+            <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black mb-8 leading-none gradient-text-primary drop-shadow-lg">
+                ELITE<br>
+                <span class="gradient-accent bg-clip-text text-transparent">RESISTORS</span>
+            </h1>
+            
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl md:text-2xl text-secondary max-w-3xl mx-auto mb-12 leading-relaxed px-4">
+                1% Tolerance • 125mW Power Rating • Metal Film • Lab-Grade Precision. 
+                Perfect for your BSc Electronics projects, prototypes, and production.
+            </p>
+        </div>
+    </section>
+
+    <!-- Product Showcase & Gallery -->
+    <section class="relative z-10 pb-16 sm:pb-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-12">
+            <div class="max-w-5xl mx-auto mb-16 sm:mb-20">
+                <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
+                    <!-- Visual Resistor -->
+                    <div class="relative group">
+                        <div class="w-72 sm:w-80 md:w-96 h-72 sm:h-80 md:h-96 mx-auto glass-card rounded-3xl shadow-glow float p-6">
+                            <div class="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-indigo-400/10 rounded-3xl blur-xl"></div>
+                            <div class="absolute inset-0 glass-card rounded-3xl shadow-inner">
+                                <div class="w-40 sm:w-48 h-16 sm:h-20 bg-gradient-to-r from-gray-800 to-gray-700 rounded-2xl shadow-lg flex items-center px-6 sm:px-8 mx-auto mt-16 sm:mt-20">
+                                    <div class="w-2 h-14 sm:h-16 bg-gradient-to-b from-amber-800 to-amber-900 rounded-lg mr-4 shadow-lg"></div>
+                                    <div class="text-right">
+                                        <div class="text-xl sm:text-2xl font-mono font-bold text-yellow-400">1KΩ</div>
+                                        <div class="text-xs sm:text-sm text-gray-300 font-medium">±1%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Buy Section -->
+                    <div class="glass-card p-8 sm:p-12 rounded-3xl shadow-2xl shadow-blue-200/30">
+                        <div class="text-left">
+                            <div class="flex flex-col sm:flex-row items-baseline mb-8 gap-4">
+                                <span class="text-4xl sm:text-5xl font-black text-primary">₹</span>
+                                <span class="text-6xl sm:text-7xl font-black gradient-text-primary">49</span>
+                                <span class="text-lg sm:text-xl text-secondary font-medium">/ 10pcs pack</span>
+                            </div>
+                            <div class="space-y-4 mb-10">
+                                <div class="flex items-center text-secondary">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-4 text-lg"></i>
+                                    <span class="text-base sm:text-lg">Genuine Vishay metal film resistors</span>
+                                </div>
+                                <div class="flex items-center text-secondary">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-4 text-lg"></i>
+                                    <span class="text-base sm:text-lg">Free delivery (orders > ₹500)</span>
+                                </div>
+                                <div class="flex items-center text-secondary">
+                                    <i class="fas fa-check-circle text-emerald-500 mr-4 text-lg"></i>
+                                    <span class="text-base sm:text-lg">Instant Razorpay checkout</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Quantity & Buy -->
+                            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                                <div class="flex-1">
+                                    <input type="number" id="quantity" value="1" min="1" max="100" 
+                                           class="w-full glass-card border border-gray-200 rounded-2xl px-6 py-4 sm:py-5 text-xl font-semibold text-primary text-center focus:outline-none focus:ring-4 focus:ring-accent-blue/40 shadow-md">
+                                </div>
+                                <button id="buyBtn" class="flex-1 gradient-btn text-white font-bold py-6 px-8 rounded-2xl text-lg sm:text-xl shadow-2xl flex items-center justify-center space-x-3">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>BUY NOW</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Trust Badges -->
+                            <div class="flex flex-wrap justify-center gap-6 text-sm sm:text-base text-secondary">
+                                <div class="flex items-center"><i class="fas fa-lock mr-2 text-green-500"></i><span>Secure</span></div>
+                                <div class="flex items-center"><i class="fas fa-shipping-fast mr-2 text-blue-500"></i><span>Fast Shipping</span></div>
+                                <div class="flex items-center"><i class="fas fa-undo mr-2 text-purple-500"></i><span>7-Day Return</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clean Product Gallery - NO TEXT OVERLAY -->
+            <div class="glass-card p-8 sm:p-12 lg:p-16 rounded-4xl shadow-2xl mb-16 sm:mb-20">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-center mb-12 sm:mb-16 gradient-text-primary">Product Gallery</h2>
+                <div class="gallery-container glass-card rounded-3xl overflow-hidden shadow-2xl relative">
+                    <div class="gallery-track" id="galleryTrack">
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?w=1200&h=420&fit=crop&auto=format" alt="Close-up 1KΩ Resistor">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1581092160607-a015f626800e?w=1200&h=420&fit=crop&auto=format" alt="10pcs Pack">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=420&fit=crop&auto=format" alt="In Circuit">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef0d38d3ab28?w=1200&h=420&fit=crop&auto=format" alt="Quality Control">
+                        </div>
+                        <div class="gallery-slide">
+                            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5e1a6f8?w=1200&h=420&fit=crop&auto=format" alt="Packaging">
+                        </div>
+                    </div>
+                    <button class="gallery-nav prev" id="prevSlide">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="gallery-nav next" id="nextSlide">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <!-- Clean Dots Navigation -->
+                <div class="gallery-dots" id="galleryDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 sm:py-20 bg-white/30">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-12">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12 sm:mb-16 gradient-text-primary">Why Elite Resistors?</h2>
+            <div class="grid md:grid-cols-3 gap-8 lg:gap-12 max-w-6xl mx-auto">
+                <div class="group p-8 sm:p-10 glass-card rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-4 transition-all duration-500 cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg mx-auto group-hover:scale-110 transition-transform">
+                        <i class="fas fa-ruler-combined text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-primary mb-6 text-center">1% Tolerance</h3>
+                    <p class="text-secondary text-center leading-relaxed text-base sm:text-lg px-4">Lab-grade precision for your most critical circuits and prototypes.</p>
+                </div>
+                <div class="group p-8 sm:p-10 glass-card rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-4 transition-all duration-500 cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg mx-auto group-hover:scale-110 transition-transform">
+                        <i class="fas fa-bolt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-primary mb-6 text-center">125mW Rating</h3>
+                    <p class="text-secondary text-center leading-relaxed text-base sm:text-lg px-4">Handles real-world loads without derating or failure.</p>
+                </div>
+                <div class="group p-8 sm:p-10 glass-card rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-4 transition-all duration-500 cursor-pointer">
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg mx-auto group-hover:scale-110 transition-transform">
+                        <i class="fas fa-fire text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-primary mb-6 text-center">Metal Film</h3>
+                    <p class="text-secondary text-center leading-relaxed text-base sm:text-lg px-4">Low noise, high stability, long-term reliability guaranteed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="glass-card py-12 sm:py-16 px-4 sm:px-6 lg:px-12 mt-12 sm:mt-16 rounded-t-4xl shadow-2xl">
+        <div class="container mx-auto text-center max-w-4xl">
+            <div class="mb-8 sm:mb-12">
+                <h3 class="text-3xl sm:text-4xl font-bold gradient-text-primary mb-6">Ready to Order?</h3>
+                <p class="text-xl sm:text-2xl text-secondary mb-8">Engineered for Electronics Students • Ships from Bangalore</p>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-8 mb-10 sm:mb-12 text-2xl sm:text-3xl">
+                <a href="#" class="glass-card p-4 rounded-3xl shadow-lg hover:shadow-xl hover:bg-blue-50/50 transition-all flex items-center space-x-3 text-lg sm:text-xl w-full sm:w-auto justify-center">
+                    <i class="fas fa-envelope text-blue-600"></i>
+                    <span class="font-semibold text-primary">Email Support</span>
+                </a>
+                <a href="#" class="glass-card p-4 rounded-3xl shadow-lg hover:shadow-xl hover:bg-yellow-50/50 transition-all flex items-center space-x-3 text-lg sm:text-xl w-full sm:w-auto justify-center">
+                    <i class="fas fa-globe text-yellow-600"></i>
+                    <span class="font-semibold text-primary">Visit Site</span>
+                </a>
+            </div>
+            <div class="text-base sm:text-lg text-secondary border-t border-gray-200 pt-8 px-4">
+                <p>© 2025 Elite Resistors. Made with ❤️ for Electronics Engineers. Payments via Razorpay.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced Gallery - Super Convenient
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.gallery-slide');
+        const totalSlides = slides.length;
+        const galleryTrack = document.getElementById('galleryTrack');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const dotsContainer = document.getElementById('galleryDots');
+
+        // Create dots
+        for(let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'gallery-dot';
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+        const dots = document.querySelectorAll('.gallery-dot');
+
+        function updateGallery() {
+            galleryTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function goToSlide(slideIndex) {
+            currentSlide = slideIndex;
+            updateGallery();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateGallery();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateGallery();
+        });
+
+        // Auto-play with pause on hover
+        let autoPlayInterval;
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateGallery();
+            }, 4000);
+        }
+        startAutoPlay();
+
+        const galleryContainer = document.querySelector('.gallery-container');
+        galleryContainer.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+        galleryContainer.addEventListener('mouseleave', startAutoPlay);
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        galleryContainer.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+        galleryContainer.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const diffX = startX - endX;
+            if (Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                } else {
+                    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                }
+                updateGallery();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                updateGallery();
+            } else if (e.key === 'ArrowRight') {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                updateGallery();
+            }
+        });
+
+        // Quantity & Razorpay (existing)
+        const qtyInput = document.getElementById('quantity');
+        qtyInput.addEventListener('input', function() {
+            if (this.value < 1) this.value = 1;
+            if (this.value > 100) this.value = 100;
+        });
+
+        const buyBtn = document.getElementById('buyBtn');
+        buyBtn.addEventListener('click', function() {
+            const quantity = parseInt(qtyInput.value);
+            const amount = 49 * quantity * 100;
+            const options = {
+                key: 'rzp_test_YOUR_KEY_HERE',
+                amount: amount,
+                currency: 'INR',
+                name: 'Elite Resistors',
+                description: `1KΩ Resistors (${quantity}x packs)`,
+                image: 'https://via.placeholder.com/150x150/FFFFFF/6366F1?text=ER',
+                handler: function(response) {
+                    alert('✅ Payment Successful!\nOrder ID: ' + response.razorpay_payment_id);
+                },
+                prefill: { name: 'Electronics Student', email: '', contact: '' },
+                theme: { color: '#6366f1' }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+        });
+
+        // Existing animations
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.group').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            observer.observe(el);
+        });
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.float').forEach(el => {
+                el.style.transform = `translateY(${scrolled * 0.3}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
